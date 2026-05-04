@@ -34,7 +34,7 @@ public class Main {
 			if (validationResult == false) {
 				continue;
 			}
-
+			
 			// Execute operation
 			Result res = calc.executeString(userInput);
 			if (res.resultValid == true) {
@@ -42,7 +42,7 @@ public class Main {
 			}
 			else {
 				System.out.println(res.error);
-			}	
+			}
 		}
 		
 		userInputScanner.close();
