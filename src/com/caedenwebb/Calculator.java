@@ -145,7 +145,8 @@ public class Calculator {
 					res.resultValid = false;
 					return res;
 				}
-			
+				
+				
 				// Reconstruct string with result in place of the operation
 				String answerString = Double.toString(answer);
 				String beginningString = userInput.substring(0, firstNumberBeginIndex);
@@ -161,10 +162,66 @@ public class Calculator {
 		// Solve all addition/subtraction operations
 		for (int i = 0; i < userInput.length(); i++) {
 			if (userInput.charAt(i) == '+') {
+				int firstNumberBeginIndex = i - 1;
+				int secondNumberBeginIndex = i + 1;
+				int secondNumberEndIndex = i + 1;
 				
+				// Find the beginning of the first operand
+				while (opList.get(userInput.charAt(firstNumberBeginIndex)) == null && firstNumberBeginIndex > 0) {
+					firstNumberBeginIndex = firstNumberBeginIndex - 1;
+				}
+				
+				// Find the end of the second operand
+				while (opList.get(userInput.charAt(secondNumberEndIndex)) == null && secondNumberEndIndex < userInput.length() - 1) {
+					secondNumberEndIndex = secondNumberEndIndex + 1;
+				}
+				
+				// Extract numbers from string
+				String firstNumber = userInput.substring(firstNumberBeginIndex, i);
+				String secondNumber = userInput.substring(i + 1, secondNumberEndIndex + 1);
+				
+				// Run multiplication operation
+				double firstNumDouble = Double.valueOf(firstNumber);
+				double secondNumDouble = Double.valueOf(secondNumber);
+				double answer = firstNumDouble + secondNumDouble;
+				
+				// Reconstruct string with result in place of the operation
+				String answerString = Double.toString(answer);
+				String beginningString = userInput.substring(0, firstNumberBeginIndex);
+				String endString = userInput.substring(secondNumberEndIndex, userInput.length());
+				userInput = beginningString + answerString + endString;
+				i = 0;
 			}
 			else if (userInput.charAt(i) == '-') {
+				int firstNumberBeginIndex = i - 1;
+				int secondNumberBeginIndex = i + 1;
+				int secondNumberEndIndex = i + 1;
 				
+				// Find the beginning of the first operand
+				while (opList.get(userInput.charAt(firstNumberBeginIndex)) == null && firstNumberBeginIndex > 0) {
+					firstNumberBeginIndex = firstNumberBeginIndex - 1;
+				}
+				
+				// Find the end of the second operand
+				while (opList.get(userInput.charAt(secondNumberEndIndex)) == null && secondNumberEndIndex < userInput.length() - 1) {
+					secondNumberEndIndex = secondNumberEndIndex + 1;
+				}
+				
+				// Extract numbers from string
+				String firstNumber = userInput.substring(firstNumberBeginIndex, i);
+				String secondNumber = userInput.substring(i + 1, secondNumberEndIndex + 1);
+				
+				// Run multiplication operation
+				double firstNumDouble = Double.valueOf(firstNumber);
+				double secondNumDouble = Double.valueOf(secondNumber);
+				double answer = firstNumDouble - secondNumDouble;
+				
+				// Reconstruct string with result in place of the operation
+				String answerString = Double.toString(answer);
+				String beginningString = userInput.substring(0, firstNumberBeginIndex);
+				String endString = userInput.substring(secondNumberEndIndex, userInput.length());
+				userInput = beginningString + answerString + endString;
+				i = 0;
 			}
 			else {
 				continue;
