@@ -1,6 +1,7 @@
 package com.caedenwebb;
 
 import java.util.HashMap;
+import java.util.LinkedList;
 
 
 public class Parser {
@@ -96,17 +97,6 @@ public class Parser {
 		String normalizedUserInput = this.userInput.replaceAll(" ", "");
 		return normalizedUserInput;
 	}
-	
-	public void extractOperations() {
-		
-	}
-	
-	public void extractNumbers() {
-		
-	}
-	
-	
-	
 }
 	
 

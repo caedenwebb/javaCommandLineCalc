@@ -35,10 +35,14 @@ public class Main {
 				continue;
 			}
 
-			// Extract operations
-			
-			
-			
+			// Execute operation
+			Result res = calc.executeString(userInput);
+			if (res.resultValid == true) {
+				System.out.println("Result: " + res.result);
+			}
+			else {
+				System.out.println(res.error);
+			}	
 		}
 		
 		userInputScanner.close();
